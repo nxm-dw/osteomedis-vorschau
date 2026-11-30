@@ -1,4 +1,4 @@
-# Osteomedis — Praxis für Osteopathie, Chiropraktik und Performance — Paul Seeger
+# Osteomedis — Praxis für Osteopathie, Chiropraktik und Infusionstherapie
 
 > Praxis für Osteopathie, Chiropraktik und Performance in Idstein. Inhaberin der Heilkundeerlaubnis: Paul Seeger. 5.0 Sterne aus 206 Google-Bewertungen. Termine ohne Überweisung.
 
@@ -16,8 +16,8 @@
 ## Behandlungsmethoden
 - [Osteopathie](https://osteomedis.de/leistungen/osteopathie/): im Termin enthalten
 - [Chiropraktik](https://osteomedis.de/leistungen/chiropraktik/): im Termin enthalten
-- [Sonografische Diagnostik](https://osteomedis.de/leistungen/sonografische-diagnostik/): im Termin enthalten
 - [Stoßwellentherapie](https://osteomedis.de/leistungen/stosswellentherapie/): im Termin enthalten
+- [Sonografische Diagnostik](https://osteomedis.de/leistungen/sonografische-diagnostik/): im Termin enthalten
 - [Hochenergie-Induktionstherapie](https://osteomedis.de/leistungen/hochenergie-induktionstherapie/): im Termin enthalten
 - [Akupunktur](https://osteomedis.de/leistungen/akupunktur/): im Termin enthalten
 - [Dry Needling](https://osteomedis.de/leistungen/dry-needling/): im Termin enthalten

@@ -493,33 +493,37 @@ if (el._wet !== wet){ el.classList.toggle("wet", wet); el._wet = wet; }
 
 (function(){
 var out = $("#refundOut"); if (!out) return;
-var INS = {
-privat: ["In der Regel voll erstattet",
-"Private Krankenversicherungen und Beihilfe übernehmen osteopathische Behandlung meist "+
-"vollständig oder zum größten Teil. Wie viel genau, hängt von deinem Tarif ab."],
-zusatz: ["Meist ein fester Betrag je Sitzung",
-"Zusatzversicherungen erstatten häufig einen festen Betrag pro Behandlung oder ein "+
-"Jahresbudget. Zusammen mit dem freiwilligen Anteil deiner Kasse bleibt oft nur ein "+
-"kleiner Eigenanteil übrig."],
-gesetzlich: ["Anteilig, bei den meisten Kassen",
-"Viele gesetzliche Kassen beteiligen sich freiwillig an einer bestimmten Zahl von "+
-"Sitzungen im Jahr. Paul erfüllt alle Ausbildungsanforderungen, die dafür verlangt werden."]
-};
-function render(key){
-var d = INS[key];
-out.innerHTML = '<span class="big"></span><p></p>';
-$(".big", out).textContent = d[0];
-$("p", out).textContent = d[1];
+function zeige(key){
+$$("[data-ins-text]", out).forEach(function(el){
+el.hidden = el.getAttribute("data-ins-text") !== key;
+});
 }
 $$(".segbtns button").forEach(function(b){
 b.addEventListener("click", function(){
 $$(".segbtns button").forEach(function(o){
 o.setAttribute("aria-pressed", String(o === b));
 });
-render(b.dataset.ins);
+zeige(b.dataset.ins);
 });
 });
-render("privat");
+})();
+
+(function(){
+var dlg = $("#urkDialog"); if (!dlg || !dlg.showModal) return;
+var bild = $("#urkBild"), titel = $("#urkTitel");
+$$("[data-urk]").forEach(function(b){
+b.addEventListener("click", function(){
+var name = b.getAttribute("data-urk");
+var klein = $('.urk-blatt[data-urk="' + name + '"]');
+var img = klein && $("img", klein);
+titel.textContent = b.getAttribute("data-titel");
+bild.alt = img ? img.alt : "Urkunde";
+if (klein){ bild.width = klein.dataset.w; bild.height = klein.dataset.h; }
+bild.src = (img ? img.getAttribute("src") : "").replace("-k.webp", ".webp");
+dlg.showModal();
+});
+});
+dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
 })();
 
 var DOW=["So","Mo","Di","Mi","Do","Fr","Sa"],

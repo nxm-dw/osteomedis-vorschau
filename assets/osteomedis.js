@@ -533,10 +533,10 @@ var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (nav) nav.hidden = false;
 function stand(){
 var max = reihe.scrollWidth - reihe.clientWidth, x = reihe.scrollLeft;
-band.classList.toggle("links", x >= 4);
+band.classList.toggle("links", x > 24);
 band.classList.toggle("am-ende", x > max - 4);
 pfeile.forEach(function(p){
-p.disabled = p.dataset.urkDir === "-1" ? x < 4 : x > max - 4;
+p.disabled = p.dataset.urkDir === "-1" ? x <= 24 : x > max - 4;
 });
 if (lauf){
 var anteil = reihe.clientWidth / reihe.scrollWidth;

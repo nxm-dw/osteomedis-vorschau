@@ -526,6 +526,35 @@ dlg.showModal();
 dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
 })();
 
+(function(){
+var reihe = $("#urkReihe"), band = $("#urkBand"); if (!reihe || !band) return;
+var nav = $(".urk-nav"), lauf = $("#urkLauf"), pfeile = $$(".urk-pfeil");
+var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (nav) nav.hidden = false;
+function stand(){
+var max = reihe.scrollWidth - reihe.clientWidth, x = reihe.scrollLeft;
+band.classList.toggle("links", x >= 4);
+band.classList.toggle("am-ende", x > max - 4);
+pfeile.forEach(function(p){
+p.disabled = p.dataset.urkDir === "-1" ? x < 4 : x > max - 4;
+});
+if (lauf){
+var anteil = reihe.clientWidth / reihe.scrollWidth;
+lauf.style.width = (anteil * 100) + "%";
+lauf.style.left = ((max > 0 ? x / max : 0) * (1 - anteil) * 100) + "%";
+}
+}
+pfeile.forEach(function(p){
+p.addEventListener("click", function(){
+reihe.scrollBy({left: Number(p.dataset.urkDir) * reihe.clientWidth * 0.75,
+behavior: ruhig ? "auto" : "smooth"});
+});
+});
+reihe.addEventListener("scroll", stand, {passive: true});
+window.addEventListener("resize", stand);
+stand();
+})();
+
 var DOW=["So","Mo","Di","Mi","Do","Fr","Sa"],
 MON=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],
 DOWL=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],

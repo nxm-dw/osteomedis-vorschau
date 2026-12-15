@@ -508,53 +508,6 @@ zeige(b.dataset.ins);
 });
 })();
 
-(function(){
-var dlg = $("#urkDialog"); if (!dlg || !dlg.showModal) return;
-var bild = $("#urkBild"), titel = $("#urkTitel");
-$$("[data-urk]").forEach(function(b){
-b.addEventListener("click", function(){
-var name = b.getAttribute("data-urk");
-var klein = $('.urk-blatt[data-urk="' + name + '"]');
-var img = klein && $("img", klein);
-titel.textContent = b.getAttribute("data-titel");
-bild.alt = img ? img.alt : "Urkunde";
-if (klein){ bild.width = klein.dataset.w; bild.height = klein.dataset.h; }
-bild.src = (img ? img.getAttribute("src") : "").replace("-k.webp", ".webp");
-dlg.showModal();
-});
-});
-dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
-})();
-
-(function(){
-var reihe = $("#urkReihe"), band = $("#urkBand"); if (!reihe || !band) return;
-var nav = $(".urk-nav"), lauf = $("#urkLauf"), pfeile = $$(".urk-pfeil");
-var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (nav) nav.hidden = false;
-function stand(){
-var max = reihe.scrollWidth - reihe.clientWidth, x = reihe.scrollLeft;
-band.classList.toggle("links", x > 24);
-band.classList.toggle("am-ende", x > max - 4);
-pfeile.forEach(function(p){
-p.disabled = p.dataset.urkDir === "-1" ? x <= 24 : x > max - 4;
-});
-if (lauf){
-var anteil = reihe.clientWidth / reihe.scrollWidth;
-lauf.style.width = (anteil * 100) + "%";
-lauf.style.left = ((max > 0 ? x / max : 0) * (1 - anteil) * 100) + "%";
-}
-}
-pfeile.forEach(function(p){
-p.addEventListener("click", function(){
-reihe.scrollBy({left: Number(p.dataset.urkDir) * reihe.clientWidth * 0.75,
-behavior: ruhig ? "auto" : "smooth"});
-});
-});
-reihe.addEventListener("scroll", stand, {passive: true});
-window.addEventListener("resize", stand);
-stand();
-})();
-
 var DOW=["So","Mo","Di","Mi","Do","Fr","Sa"],
 MON=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],
 DOWL=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],
@@ -909,6 +862,11 @@ msg.setAttribute("placeholder", akut ? msg.dataset.akut : normal.p);
 knopf.textContent = akut ? knopf.dataset.akut : normal.k;
 }
 $$('input[name="Anliegen"]', form).forEach(function (r) { r.addEventListener("change", zeigen); });
+
+if (location.hash === "#infusion") {
+var inf = $('input[data-anliegen="infusion"]', form);
+if (inf) inf.checked = true;
+}
 zeigen();
 });
 $$(".js-mailform").forEach(function (form) {

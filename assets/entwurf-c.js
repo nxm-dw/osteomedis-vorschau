@@ -892,6 +892,17 @@ status.textContent = "Dein Mailprogramm öffnet sich mit der fertigen Nachricht.
 }
 });
 });
+
+if ($("[data-bw-live]") && window.fetch) {
+fetch("/bewertungen.php").then(function (r) {
+return r.status === 200 ? r.json() : null;
+}).then(function (b) {
+if (!b || !b.sterne || !b.anzahl) return;
+$$("[data-bw]").forEach(function (el) {
+el.textContent = el.dataset.bw === "sterne" ? b.sterne.toFixed(1).replace(".", ",") : b.anzahl;
+});
+}).catch(function () {});
+}
 })();
 
 (function(){
